@@ -1,0 +1,59 @@
+﻿@model IEnumerable<RestaranQueue.Models.Order>
+
+<h1>Список заказов</h1>
+
+@if (!Model.Any())
+{
+    <p>Пока заказов нет.</p>
+}
+else
+{
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Заказ №@order.Id</h5>
+                <p>
+                    Дата: @order.CreatedAt
+                </p>
+
+                <p>
+                    Статус: @order.Status
+                </p>
+                <h6>Состав заказа:</h6>
+
+                <ul>
+                    @foreach (var item in order.Items)
+                    {
+                        <li>
+                            @item.ProductName —
+                            @item.Quantity шт. ×
+                            @item.Price ₽
+                        </li>
+                    }
+                </ul>
+
+                <strong>
+                    Итого: @order.TotalPrice ₽
+                </strong>
+                
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden"
+                           name="id"
+                           value="@order.Id" />
+
+                    <select name="status" class="form-select mb-2">
+                        <option value="Принят">Принят</option>
+                        <option value="Готовится">Готовится</option>
+                        <option value="Готов">Готов</option>
+                        <option value="Выдан">Выдан</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Изменить статус
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+}

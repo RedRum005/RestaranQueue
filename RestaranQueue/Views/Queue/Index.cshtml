@@ -1,0 +1,89 @@
+﻿@model IEnumerable<RestaranQueue.Models.Order>
+
+@{
+    ViewData["Title"] = "Электронная очередь";
+}
+
+<div class="container py-4">
+    <h1 class="fw-bold mb-2">Электронная очередь</h1>
+
+    <p class="text-muted mb-4">
+        Здесь отображаются заказы, которые ещё не выданы.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-success text-center p-5">
+            <h4>Сейчас очередь пуста!</h4>
+            <p class="mb-0">Все заказы выданы.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var order in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+                                <h4 class="fw-bold mb-0">
+                                    Заказ №@order.Id
+                                </h4>
+
+                                @if (order.Status == "Принят")
+                                {
+                                    <span class="badge bg-secondary">
+                                        Принят
+                                    </span>
+                                }
+                                else if (order.Status == "Готовится")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Готовится
+                                    </span>
+                                }
+                                else if (order.Status == "Готов")
+                                {
+                                    <span class="badge bg-success">
+                                        Готов
+                                    </span>
+                                }
+                            </div>
+
+                            <p class="text-muted">
+                                @order.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <hr />
+
+                            <h6 class="fw-bold">Состав заказа:</h6>
+
+                            <ul class="list-unstyled">
+                                @foreach (var item in order.Items)
+                                {
+                                    <li class="mb-2">
+                                        @item.ProductName
+                                        <span class="text-muted">
+                                            × @item.Quantity
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-between">
+                                <span>Сумма:</span>
+                                <strong>
+                                    @order.TotalPrice.ToString("N2") ₽
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

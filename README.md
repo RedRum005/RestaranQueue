@@ -1,4 +1,3 @@
-<img width="1381" height="792" alt="image" src="https://github.com/user-attachments/assets/5961b674-7dcd-4f68-aee9-38f5e89dfe1d" />Fastfood restaran — Electronic Queue
 
 Учебный Pet-проект электронной очереди для ресторана.
 
@@ -17,6 +16,8 @@ Entity Framework Core
 SQL Server
 Bootstrap
 Git
+
+<img width="1381" height="792" alt="image" src="https://github.com/user-attachments/assets/5961b674-7dcd-4f68-aee9-38f5e89dfe1d" />Fastfood restaran — Electronic Queue
 
 <img width="1381" height="792" alt="image" src="https://github.com/user-attachments/assets/012a8166-e834-4992-8f1a-df337b105eca" />
 
